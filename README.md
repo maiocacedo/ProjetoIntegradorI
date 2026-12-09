@@ -1,465 +1,212 @@
 <div align="center">
 
-# ⚔️ Cavaleiro dos Circuitos
+<img src="CavaleirosDoCircuitos/IconeJogo/icone.png" alt="Ícone do jogo: o cavaleiro encapuzado em pixel art, de capa azul e xadrez cinza" width="120">
 
-### Um jogo educativo de plataforma sobre Lógica Digital
+# Cavaleiro dos Circuitos
 
-[![Godot Engine](https://img.shields.io/badge/Godot-4.4-blue?logo=godotengine&logoColor=white)](https://godotengine.org/)
-[![Plataforma](https://img.shields.io/badge/Plataforma-Android%20%7C%20Windows-green?logo=android)](https://godotengine.org/)
-[![Linguagem](https://img.shields.io/badge/Linguagem-GDScript-orange)](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/)
-[![Licença](https://img.shields.io/badge/Licença-MIT-yellow)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-Concluído-brightgreen)]()
-[![Educacional](https://img.shields.io/badge/Uso-Educacional-purple)]()
+**Um jogo de plataforma 2D em que a porta lógica não é explicada antes: ela é vivida. Pegar a chave liga a entrada A, puxar a alavanca liga a entrada B.**
 
-> *"Neste reino, os sinais viajam como feitiços: ligados (1) ou desligados (0). Prepare sua mente... e que a lógica esteja com você!"*
+[![Godot 4.4](https://img.shields.io/badge/Godot-4.4-478CBF?logo=godotengine&logoColor=white)](https://godotengine.org/)
+[![Plataformas](https://img.shields.io/badge/plataformas-Windows%20%7C%20Android%20%7C%20Web-informational)](https://gusta-mazur.itch.io/cavaleiro-dos-circuitos)
+[![Latin.Science 2026](https://img.shields.io/badge/artigo-Latin.Science%202026-8A2BE2)](#artigo)
+
+[**Jogar no navegador**](https://gusta-mazur.itch.io/cavaleiro-dos-circuitos) · [Baixar (Windows, Android)](https://gusta-mazur.itch.io/cavaleiro-dos-circuitos) · [Artigo](#artigo) · [Equipe](#equipe-e-créditos)
 
 </div>
 
 ---
 
-## 📋 Índice
+## A ideia
 
-- [Sobre o Jogo](#-sobre-o-jogo)
-- [Contexto Educacional](#-contexto-educacional)
-- [Portas Lógicas no Jogo](#-portas-lógicas-no-jogo)
-- [Mecânicas de Jogo](#️-mecânicas-de-jogo)
-- [Sistema de Progressão e Recompensas](#-sistema-de-progressão-e-recompensas)
-- [Aplicabilidade em Escolas Técnicas e Faculdades](#-aplicabilidade-em-escolas-técnicas-e-faculdades)
-- [Estrutura do Projeto](#-estrutura-do-projeto)
-- [Tecnologias Utilizadas](#️-tecnologias-utilizadas)
-- [Como Executar](#-como-executar)
-- [Exportar para PC (Windows)](#-exportar-para-pc-windows)
-- [Arquitetura Técnica](#-arquitetura-técnica)
-- [Contribuidores](#-contribuidores)
+Ensinar portas lógicas costuma começar pela tabela-verdade no quadro. Aqui a ordem é invertida: o aluno **age primeiro**, e a explicação em linguagem simples vem na tela de conclusão da fase.
 
----
+Em cada fase há uma porta trancada. As entradas da porta lógica são **ações do jogador**:
 
-## 🎮 Sobre o Jogo
+| Ação no jogo | Entrada |
+| --- | --- |
+| Pegar a chave | `A = 1` |
+| Acionar a alavanca | `B = 1` |
 
-**Cavaleiro dos Circuitos** é um jogo de plataforma 2D educativo desenvolvido com **Godot Engine 4.4**, cujo objetivo é ensinar os fundamentos de **portas lógicas digitais** de forma lúdica e interativa. O jogador assume o papel de um Cavaleiro que atravessa o mundo mágico da Lógica Digital, enfrentando desafios que representam o comportamento real de cada porta lógica.
+A porta da fase abre ou não conforme a combinação. Ao terminar, a **tela de conclusão** diz qual porta lógica o jogador acabou de resolver e explica o conceito. Algumas fases também têm placas com o nome da porta (por exemplo "Porta Lógica XOR" na fase 7). O jogo é pensado para apoiar aulas de Eletrônica Digital, Sistemas Digitais e Arquitetura de Computadores (técnico e graduação) e roda **offline**, sem instalar nada além do próprio jogo.
 
-O jogo foi desenvolvido como **Projeto Integrador** de curso, unindo conceitos de engenharia de software, game design e pedagogia ativa para criar uma ferramenta de ensino que vai além da lousa e do livro didático.
-
-### 🎯 Proposta Central
-
-Em vez de apresentar tabelas-verdade de forma abstrata, o jogo **traduz o comportamento de cada porta lógica em mecânicas jogáveis**. O jogador só consegue avançar de fase quando resolve o "problema lógico" daquela porta — seja coletando chaves, ativando alavancas ou evitando armadilhas sob as condições corretas.
-
----
-
-## 📚 Contexto Educacional
-
-### Por que um jogo sobre Portas Lógicas?
-
-Portas lógicas são a base de toda a computação moderna. Estão presentes em disciplinas como:
-
-- Arquitetura e Organização de Computadores
-- Eletrônica Digital
-- Sistemas Digitais
-- Fundamentos de Computação
-- Circuitos Lógicos
-
-Apesar da importância fundamental do tema, o ensino tradicional frequentemente enfrenta dificuldades de engajamento dos alunos, especialmente na abstração entre teoria e aplicação prática. **Cavaleiro dos Circuitos** foi desenvolvido para ser um recurso complementar ao ensino formal, tornando o aprendizado mais visual, interativo e memorável.
-
-### Teoria da Aprendizagem Ativa
-
-O jogo se apoia no conceito de **aprendizagem ativa**, onde o aluno aprende fazendo. Ao invés de apenas ler sobre a porta AND, o aluno precisa coletar a chave **E** ativar a alavanca ao mesmo tempo para avançar — vivenciando na prática o comportamento "tudo ou nada" da porta.
-
-Ao final de cada fase, uma **Tela de Conclusão** apresenta em linguagem acessível o conceito que o aluno acabou de experimentar, consolidando o aprendizado de forma narrativa.
-
----
-
-## 🔌 Portas Lógicas no Jogo
-
-Cada fase representa uma porta lógica específica, traduzida em mecânica de jogo:
-
-| Fase | Porta Lógica | Representação no Jogo | Condição para Passar |
-|------|-------------|----------------------|---------------------|
-| 1 | **Tutorial** | Introdução ao mundo (sinais 0 e 1) | Chegar à saída |
-| 2 | **PUSH (Buffer)** | O sinal passa sem modificação | Apenas 1 chave necessária |
-| 3 | **NOT (Inversora)** | O contrário é verdadeiro | Lógica invertida das alavancas |
-| 4 | **AND (E)** | Tudo ou nada | Chave **E** alavanca ativada |
-| 5 | **OR (OU)** | Basta um | Chave **OU** alavanca ativada |
-| 6 | **NAND (NÃO E)** | Rebelde: só bloqueia quando tudo está ligado | Qualquer combinação exceto as duas ao mesmo tempo |
-| 7 | **XOR (OU Exclusivo)** | Um ou outro, nunca os dois | Chave **OU** alavanca, **mas não ambos** |
-| 8 | **NOR (NÃO OU)** | Silêncio total | **Nenhuma** das condições pode estar ativa |
-| 9 | **XNOR (NÃO OU Exclusivo)** | A porta dos iguais | As duas condições devem ser **iguais** |
-| 10 | **Desafio Final** | Combinação de conceitos | Múltiplas condições combinadas |
-
-### 💡 Exemplo Prático — Porta AND (Fase 4)
-
-```
-PORTA AND:  Saída = Entrada A AND Entrada B
-
-No jogo:
-  Entrada A = Chave coletada?  (Sim = 1 / Não = 0)
-  Entrada B = Alavanca ativada? (Sim = 1 / Não = 0)
-
-  A porta só abre quando: A = 1 E B = 1
-  Tabela-verdade vivenciada:
-  ┌───┬───┬────────┐
-  │ A │ B │ Saída  │
-  ├───┼───┼────────┤
-  │ 0 │ 0 │   0    │  ← Bloqueado
-  │ 0 │ 1 │   0    │  ← Bloqueado
-  │ 1 │ 0 │   0    │  ← Bloqueado
-  │ 1 │ 1 │   1    │  ← ABRIU! ✓
-  └───┴───┴────────┘
+```mermaid
+flowchart LR
+    A["Ação: pegar a chave<br/>A = 1 ou 0"] --> P{{"Porta lógica da fase<br/>(AND, OR, XOR...)"}}
+    B["Ação: acionar a alavanca<br/>B = 1 ou 0"] --> P
+    P -->|saída = 1| S["Porta da fase abre"]
+    P -->|saída = 0| N["Porta continua fechada"]
+    S --> C["Tela de conclusão:<br/>revela o nome da porta<br/>e explica o conceito"]
+    C --> E["1 a 3 estrelas por tempo"]
+    E --> L["Loja: upgrades e skins"]
 ```
 
----
+### Exemplo: fase 4, porta AND
 
-## ⚔️ Mecânicas de Jogo
+Na cena da fase 4, a porta exibe a condição `SE (chaves == 1 E alavancas == 1)`. Pegar só a chave, ou só puxar a alavanca, não basta.
+
+| Chave (A) | Alavanca (B) | Porta da fase |
+| :-: | :-: | --- |
+| 0 | 0 | fechada |
+| 0 | 1 | fechada |
+| 1 | 0 | fechada |
+| 1 | 1 | **abre** |
+
+## As 10 fases
+
+São **7 portas lógicas** (PUSH, NOT, AND, OR, NAND, XOR e XNOR), mais um tutorial, uma fase de composição e a fase final. Condições conforme as cenas e scripts em `CavaleirosDoCircuitos/Cenas/fases/` e `CavaleirosDoCircuitos/Scripts/fases/`.
+
+| Fase | Conteúdo | Condição para abrir a porta |
+| :-: | --- | --- |
+| 1 | Tutorial: apresenta os sinais 0 e 1 | pegar a chave |
+| 2 | PUSH (buffer) | o sinal passa sem alteração |
+| 3 | NOT (inversora) | lógica invertida |
+| 4 | AND | chave **E** alavanca |
+| 5 | OR | chave **OU** alavanca |
+| 6 | NAND | abre, exceto com as duas entradas ativas ao mesmo tempo |
+| 7 | XOR | `chaves != alavancas` |
+| 8 | XNOR | `chaves == alavancas` |
+| 9 | Composição `(alavanca E alavanca) OU chave` | uma plataforma só aparece quando a condição é satisfeita |
+| 10 | Desafio final | reunir as 3 chaves |
+
+## Como jogar
+
+### No navegador, sem instalar
+
+Abra a [página do jogo no itch.io](https://gusta-mazur.itch.io/cavaleiro-dos-circuitos) e use **Run game** (versão HTML5). O progresso fica salvo no navegador.
+
+### Windows e Android
+
+Os instaladores estão na mesma [página do itch.io](https://gusta-mazur.itch.io/cavaleiro-dos-circuitos) (Windows `.exe` e Android `.apk`). Prefira o itch.io para a versão mais recente.
+
+O repositório também traz um APK na raiz, [`CavaleiroDoCircuito.apk`](CavaleiroDoCircuito.apk) (cerca de 36 MB), versionado em julho de 2025, antes das últimas atualizações de cenas e scripts do projeto. Ele pode não ser a versão mais recente.
+
+Para instalar o APK no Android, permita a instalação de apps de fontes desconhecidas para o app de arquivos ou navegador que você usou para abri-lo.
 
 ### Controles
 
-| Ação | Teclado (PC) | Botão (Mobile) |
-|------|-------------|----------------|
-| Mover para esquerda | `A` | Botão ◀ |
-| Mover para direita | `D` | Botão ▶ |
-| Pular | `Espaço` | Botão ↑ |
+| Ação | Teclado (PC) | Celular |
+| --- | --- | --- |
+| Andar | `A` / `D` | botões na tela |
+| Pular | `Espaço` (pulo duplo) | botão na tela |
+| Pausar | `Esc` | |
 
-### Movimentação Avançada
+O personagem tem *coyote time* de 0,15 s e *jump buffer* de 0,1 s, para o pulo ficar mais perdoador.
 
-O personagem possui mecânicas de plataforma de qualidade profissional:
+### Rodar o projeto no editor
 
-- **Duplo Pulo** — permite saltar uma segunda vez no ar
-- **Coyote Time** (0,15s) — permite pular por um breve instante após sair de uma plataforma, tornando o controle mais responsivo
-- **Jump Buffer** (0,1s) — registra o input de pulo antecipado, fazendo o personagem pular assim que tocar o chão
-- **Knockback** — ao ser atingido e sobreviver (com escudo), o personagem é empurrado
-
-### Armadilhas e Inimigos
-
-| Elemento | Comportamento | Proteção Disponível |
-|----------|--------------|---------------------|
-| 🔥 **Fire Trap** | Fogo que alterna entre ligado/desligado | Escudo (Pergaminho) |
-| 🌵 **Espinhos** | Morte instantânea ao toque | Escudo (Pergaminho) |
-| 🌀 **Plataforma Instável** | Cai após o jogador pousar, reaparece em 3s | — |
-| 👻 **Fantasma** | Patrulha, persegue e se esconde quando encarado | Faquinha / Escudo |
-
-#### 🤖 Inteligência do Fantasma
-
-O inimigo Fantasma possui uma **máquina de estados** com 4 comportamentos:
-
-```
-PATRULHANDO → (jogador na área e não olhando) → PERSEGUINDO
-PERSEGUINDO → (jogador olha para o fantasma)  → ESCONDENDO
-ESCONDENDO  → (jogador desvia o olhar)        → PERSEGUINDO
-PERSEGUINDO → (jogador usa Faquinha)          → DERROTADO
-```
-
-### Itens Coletáveis
-
-| Item | Efeito | Slot |
-|------|--------|------|
-| 🗝️ **Chave** | Abre portas de fase | Slot 3 (dedicado) |
-| 🥤 **Refri Pulante** | +70 de força de pulo | Slot 0–2 |
-| 👟 **Tênis Veloz** | +50 de velocidade de movimento | Slot 0–2 |
-| 🛡️ **Escudo** | Absorve 1 golpe fatal | Slot 0–2 |
-| 🗡️ **Faquinha** | Derrota 1 inimigo Fantasma | Slot 0–2 |
-
----
-
-## ⭐ Sistema de Progressão e Recompensas
-
-### Como Funcionam as Estrelas
-
-Ao completar uma fase, o jogador recebe de 1 a 3 estrelas baseado no tempo gasto:
-
-```
-⭐⭐⭐  —  Concluído em até 60 segundos
-⭐⭐    —  Concluído em até 120 segundos
-⭐      —  Concluído (qualquer tempo)
-```
-
-O sistema salva automaticamente o **melhor tempo** de cada fase. Se o jogador refizer uma fase mais devagar, o recorde anterior é preservado.
-
-### Economia de Estrelas — A Loja
-
-As estrelas acumuladas funcionam como moeda para comprar **upgrades permanentes** na Loja:
-
-| Upgrade | Custo | Efeito |
-|---------|-------|--------|
-| 👟 Tênis Veloz | 6 ⭐ | +50 velocidade |
-| 🥤 Refri Pulante | 12 ⭐ | +70 força de pulo |
-| 🛡️ Escudo (Pergaminho) | 18 ⭐ | Absorve 1 golpe fatal |
-| 🗡️ Faquinha (Capa) | 22 ⭐ | Derrota 1 inimigo |
-
-> **Regra estratégica:** O jogador pode ter no máximo **3 upgrades ativos simultaneamente**, forçando escolhas estratégicas baseadas no desafio de cada fase.
-
-### Skins Cosméticas
-
-Além dos upgrades funcionais, a loja oferece **skins cosméticas** para personalizar o personagem. As skins são compradas com estrelas e não afetam a jogabilidade.
-
-### Persistência de Dados
-
-Todo o progresso é salvo automaticamente em `user://progress.json`, incluindo:
-- Tempo e estrelas de cada fase
-- Upgrades comprados e ativos
-- Skin selecionada
-
----
-
-## 🏫 Aplicabilidade em Escolas Técnicas e Faculdades
-
-### Público-Alvo
-
-| Nível | Curso | Disciplinas Relacionadas |
-|-------|-------|--------------------------|
-| **Técnico** | Informática, Eletrônica, Mecatrônica | Eletrônica Digital, Sistemas Digitais |
-| **Graduação** | Ciência da Computação, Eng. da Computação, Eng. Elétrica | Arquitetura de Computadores, Circuitos Lógicos |
-| **Graduação** | Sistemas de Informação, ADS | Fundamentos de Hardware, Organização de Computadores |
-
-### Como Usar em Sala de Aula
-
-**Antes da aula teórica** — Como motivação e introdução ao tema:
-> O professor apresenta o jogo e permite que os alunos joguem as primeiras fases (Tutorial, PUSH e NOT) antes da aula. Isso cria uma experiência prévia que facilita a absorção do conteúdo formal.
-
-**Durante a aula** — Como recurso de exemplificação:
-> Ao ensinar a porta AND, o professor pode projetar a Fase 4, mostrando ao vivo como o conceito "tudo ou nada" se traduz em uma barreira física. A Tela de Conclusão da fase pode ser usada como ponto de partida para discussão.
-
-**Depois da aula** — Como exercício de fixação:
-> Os alunos jogam as fases correspondentes ao conteúdo ensinado e respondem questões adicionais relacionando o comportamento do jogo com a tabela-verdade real da porta.
-
-**Como atividade avaliativa:**
-> O professor pode propor uma sequência de fases como "desafio da semana", avaliando a compreensão do aluno pela quantidade de estrelas conquistadas e pela capacidade de explicar a lógica de cada fase.
-
-### Alinhamento com a BNCC e DCNs
-
-O jogo apoia competências previstas nas Diretrizes Curriculares Nacionais para cursos de computação e eletrônica, especialmente no que tange à:
-
-- Compreensão de sistemas digitais e sua lógica de funcionamento
-- Raciocínio lógico e resolução de problemas
-- Aplicação de conceitos teóricos em situações práticas
-
-### Vantagens Pedagógicas
-
-- ✅ **Aprendizagem ativa** — o aluno aprende fazendo, não apenas lendo
-- ✅ **Feedback imediato** — o jogo informa o erro no momento em que ocorre
-- ✅ **Progressão gradual** — os conceitos são introduzidos do mais simples ao mais complexo
-- ✅ **Contextualização narrativa** — cada conceito é explicado em linguagem acessível na Tela de Conclusão
-- ✅ **Engajamento** — o sistema de estrelas e upgrades cria motivação intrínseca para repetir as fases
-- ✅ **Sem barreiras de instalação** — disponível para Android e Windows
-- ✅ **Offline** — não requer conexão com a internet
-
-### Limitações Conhecidas
-
-- Não apresenta tabelas-verdade explícitas (podem ser trabalhadas pelo professor como complemento)
-- Não cobre circuitos combinacionais complexos (mais de 2 entradas)
-- Ausência de narração em áudio (depende da leitura dos textos)
-
----
-
-## 📁 Estrutura do Projeto
-
-```
-projeto-integrador-i-caiomacedo-completo/
-│
-├── Assets/                          # Recursos visuais e sonoros
-│   ├── Items/                       # Ícones dos itens
-│   ├── Inventory/                   # Interface do inventário
-│   ├── music/                       # Trilhas sonoras (*.wav)
-│   ├── sounds/                      # Efeitos sonoros (*.wav)
-│   └── sprites/                     # Sprites e animações
-│
-├── Cenas/                           # Cenas do Godot (*.tscn)
-│   ├── Items/                       # Cenas dos itens coletáveis
-│   ├── alavanca/                    # Cena das alavancas
-│   ├── armadilhas/                  # Cenas das armadilhas (fogo, espinhos, fantasma)
-│   ├── fases/                       # 10 fases jogáveis
-│   ├── hud e menus/                 # Interface, menus e HUD
-│   ├── inventory/                   # Interface do inventário
-│   ├── managers/                    # Cenas dos managers (autoloads)
-│   ├── placa/                       # Cenas das sinalizações
-│   ├── plataforma/                  # Cenas de plataformas especiais
-│   └── player/                      # Cena do personagem jogável
-│
-├── Scripts/                         # Scripts GDScript (*.gd)
-│   ├── Items/                       # Lógica dos itens (ItemDatabase)
-│   ├── alavanca/                    # Lógica das alavancas
-│   ├── armadilhas/                  # IA das armadilhas e inimigos
-│   ├── fases/                       # Lógica de cada fase (portas lógicas)
-│   ├── hud e menus/                 # Lógica dos menus e HUD
-│   ├── inventory/                   # Gerenciamento do inventário
-│   ├── managers/                    # GameManager, MusicManager, SaveManager, PlayerData
-│   ├── placa/                       # Lógica das sinalizações
-│   ├── player/                      # Controle do personagem
-│   └── upgrades/                    # Lógica dos upgrades
-│
-├── project.godot                    # Configuração do projeto Godot
-├── export_presets.cfg               # Configurações de exportação (Android/Windows)
-└── README.md                        # Este arquivo
-```
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-| Tecnologia | Versão | Uso |
-|------------|--------|-----|
-| [Godot Engine](https://godotengine.org/) | 4.4 | Engine principal de desenvolvimento |
-| GDScript | — | Linguagem de programação dos scripts |
-| JSON | — | Formato de salvamento do progresso |
-| Android Export | — | Build para dispositivos Android (APK) |
-| Windows Export | — | Build para Windows Desktop (EXE) |
-
----
-
-## ▶️ Como Executar
-
-### Pré-requisitos
-
-- [Godot Engine 4.4](https://godotengine.org/download) instalado
-
-### Rodando pelo Editor
+Pré-requisito: [Godot 4.4](https://godotengine.org/download).
 
 ```bash
-# 1. Clone o repositório
-git clone https://github.com/seu-usuario/cavaleiro-dos-circuitos.git
-
-# 2. Abra o Godot Engine 4.4
-
-# 3. Clique em "Import" e selecione o arquivo project.godot
-
-# 4. Pressione F5 ou clique no botão ▶ para executar
+git clone https://github.com/maiocacedo/ProjetoIntegradorI.git
 ```
 
-### Controles no PC
+1. Abra o Godot 4.4 e clique em **Import**.
+2. Selecione `CavaleirosDoCircuitos/project.godot`.
+3. Pressione `F5`.
 
-| Tecla | Ação |
-|-------|------|
-| `A` | Mover para esquerda |
-| `D` | Mover para direita |
-| `Espaço` | Pular (pressione duas vezes para duplo pulo) |
+### Gerar os builds
 
----
+O arquivo `CavaleirosDoCircuitos/export_presets.cfg` já tem os presets **Android** e **Windows Desktop**. Em *Project > Export*, escolha o preset e exporte. Para Android é preciso ter o Android SDK e um keystore configurados no Godot.
 
-## 📦 Exportar para PC (Windows)
+## O que o jogo tem além das portas
 
-1. No Godot, vá em **Project → Export**
-2. Selecione o preset **"Windows Desktop"**
-3. Clique em **Export Project**
-4. Salve como `Cavaleiro-dos-Circuitos.exe`
-5. O arquivo `.pck` será gerado junto — **mantenha os dois arquivos na mesma pasta**
+- **Armadilhas e inimigos:** armadilha de fogo, espinhos, plataforma que cai e fantasma.
+- **Inventário:** 3 slots para upgrades e 1 slot exclusivo para a chave.
+- **Estrelas:** concluir a fase em até 60 s dá 3 estrelas, em até 120 s dá 2, e acima disso 1. Os limites estão em `SaveManager.recompensaLevels`.
+- **Loja:** as estrelas compram upgrades (tênis veloz, 6; refri pulante, 12; pergaminho, 18; faquinha, 22) e skins (15 e 30).
+- **Progresso salvo localmente** em `user://progress.json`: tempos, estrelas, itens e skin.
 
-> 💡 **Dica:** Marque a opção **"Embed PCK"** para gerar um único `.exe` independente, mais fácil de distribuir.
+## Arquitetura
 
----
-
-## 🏗️ Arquitetura Técnica
-
-### Singletons (Autoloads)
-
-O projeto utiliza o padrão de **Managers como Singletons** do Godot, acessíveis globalmente em todas as cenas:
-
-| Singleton | Responsabilidade |
-|-----------|-----------------|
-| `GameManager` | Transições de cena e tela de morte |
-| `MusicManager` | Troca automática de música por cena |
-| `SaveManager` | Leitura e escrita do progresso em JSON |
-| `PlayerData` | Estatísticas e estado global do jogador |
-| `ItemDB` | Banco de dados dos itens do jogo |
-
-### Sistema de Save
-
-```gdscript
-# Arquivo salvo em: user://progress.json
-# No Windows: C:\Users\[usuario]\AppData\Roaming\Godot\app_userdata\[projeto]\
-
-{
-  "fases": {
-    "fase_1": { "tempo": 45.3, "estrelas": 3 }
-  },
-  "itens": {
-    "shoes":      { "has": true, "purchased": true },
-    "cape":       { "has": false, "purchased": false }
-  },
-  "skins": {
-    "default": { "inuse": true, "purchased": true }
-  }
-}
+```mermaid
+flowchart TB
+    subgraph Autoloads["Singletons (autoload)"]
+        GM[GameManager<br/>transições de cena]
+        MM[MusicManager<br/>música por cena]
+        SM[SaveManager<br/>progress.json]
+        PD[PlayerData<br/>estado do jogador]
+        DB[ItemDB<br/>catálogo de itens]
+    end
+    Fase["Cena da fase<br/>Cenas/fases/fase_N.tscn"] --> Script["Script da fase<br/>Scripts/fases/fase_N.gd<br/>avalia a porta lógica"]
+    Script -->|"lê chaves"| Inv["Inventário"]
+    Script -->|"lê alavancas"| Alv["Alavancas (grupo)"]
+    Script -->|"tempo e estrelas"| SM
+    Script --> HUD["HUD / Tela de conclusão"]
+    HUD --> Loja["Loja e skins"]
+    Loja --> PD
+    PD --> SM
 ```
 
-### Lógica das Portas (Exemplo — XOR)
+Cada fase é uma cena Godot com um script que lê o inventário (chaves) e o grupo `alavanca` (alavancas ativadas) e aplica a lógica da porta quando o jogador entra na área da porta. Parte das fases reaproveita o script genérico `fase.gd`; as demais têm script próprio.
 
-```gdscript
-# Scripts/fases/fase_7.gd — Implementação da porta XOR
-var tem_chave = qtdChaves == chavesNecessarias
-var tem_alavanca = alavancas_ativadas == alavancasNecessarias
+### Estrutura do repositório
 
-# XOR: verdadeiro apenas quando os valores são diferentes
-if tem_chave == tem_alavanca:
-    # Bloqueia — ambos iguais (0,0 ou 1,1)
-    hud.show_message("Você precisa ter APENAS a chave OU APENAS a alavanca!")
-    return
-
-# Libera — valores diferentes (0,1 ou 1,0)
-completed = true
+```text
+.
+├── CavaleiroDoCircuito.apk        # build Android
+├── CavaleirosDoCircuitos/         # projeto Godot 4.4
+│   ├── project.godot
+│   ├── export_presets.cfg         # presets Android e Windows Desktop
+│   ├── IconeJogo/                 # ícone
+│   ├── Assets/                    # sprites, música, sons, fontes e créditos
+│   ├── Cenas/                     # .tscn: fases, HUD e menus, player, armadilhas, itens
+│   └── Scripts/                   # .gd: fases, managers, player, inventário, upgrades
+└── README.md
 ```
 
----
+## Decisões de design
 
-## 👥 Contribuidores
+| Decisão | Escolha | Consequência |
+| --- | --- | --- |
+| Como o aluno encontra a porta lógica | Entradas são ações (chave, alavanca), não símbolos | O conceito é experimentado na fase e formalizado depois; em troca, o jogo não mostra tabelas-verdade explícitas |
+| Onde o conceito é formalizado | Tela de conclusão de cada fase, em linguagem acessível | O professor pode usá-la como ponto de partida de discussão |
+| Plataforma | Godot 4.4, exportação para Windows, Android e Web | Mesma base de código nas três plataformas; roda offline |
+| Persistência | JSON local em `user://progress.json` | Sem servidor nem conta; o progresso não acompanha o aluno entre aparelhos |
 
-| Nome | Papel |
-|------|-------|
-| **Caio Macedo** | Líder de projeto & Audio Designer |
-| **Gustavo Mazur** | Líder de projeto & Level Designer |
-| **Igor Carvalho** | Desenvolvimento de inimigos e armadilhas |
-| **Bruno Alcantara** | Desenvolvimento do inventário e itens |
-| **Ian Batista** | Desenvolvimento dos upgrades |
-| **Jefferson Korte** | Desenvolvimento da movimentação do personagem |
-| **Gabriel Dupim** | Design de sprites e arte |
-| **Agnaldo da Costa** | Orientador |
+## Limitações e problemas conhecidos
 
----
+- Portas com mais de duas entradas e circuitos combinacionais maiores não são cobertos.
+- Não há narração em áudio; depende da leitura dos textos.
+- Não há testes automatizados nem CI no repositório.
+- O repositório não traz dados de avaliação com alunos.
+- **Textos da tela de conclusão deslocados nas fases 7, 8 e 9.** Em `CavaleirosDoCircuitos/Scripts/hud e menus/tela_sucesso.gd`, a fase 7 exibe "NOR", a fase 8 exibe "XOR" e a fase 9 exibe "XNOR", mas as cenas implementam XOR (fase 7), XNOR (fase 8) e a composição (fase 9). Nenhuma fase do jogo implementa NOR. Ainda não foi corrigido.
 
-## ⚠️ Proteção Intelectual
+## Artigo
 
-> **AVISO IMPORTANTE — PROPRIEDADE INTELECTUAL**
+> **Cavaleiro dos Circuitos: Avaliação Encarnada de Portas Lógicas em um Jogo de Plataforma Livre**
+> Apresentado no **Latin.Science 2026**, durante o **23º Latinoware**.
+> Gustavo Romagnoli Mazur, Gloria Patricia Lopez Sepúlveda e Agnaldo da Costa.
 
-**Cavaleiro dos Circuitos** é uma obra original protegida pelas leis de **Direito Autoral** vigentes no Brasil (Lei nº 9.610/1998) e encontra-se em **processo de registro de patente junto ao INPI (Instituto Nacional da Propriedade Industrial)**.
+## Contexto acadêmico
 
-Todos os direitos sobre o conceito, design, mecânicas, narrativa, código-fonte, assets visuais e sonoros são reservados aos seus autores.
+Projeto desenvolvido na disciplina **Projeto Integrador I**, na linha **Computação e Educação**, do curso de Ciência da Computação da [UTFPR Santa Helena](https://www.utfpr.edu.br/campus/santahelena).
 
-### O que é permitido ✅
+## Equipe e créditos
 
-- Uso pessoal e educacional do jogo (jogar, apresentar em sala de aula)
-- Citação do projeto em trabalhos acadêmicos, desde que com devida referência
-- Compartilhamento do jogo para fins não comerciais, mantendo os créditos originais
+Os papéis abaixo seguem a tela de créditos do jogo (`Cenas/hud e menus/creditos.tscn`) e o histórico do repositório. Parte do trabalho foi integrada por Caio Macedo, por isso a lista de contribuidores do GitHub não mostra todo mundo.
 
-### O que é proibido ❌
+| Pessoa | Contribuição |
+| --- | --- |
+| [Gustavo Romagnoli Mazur](https://github.com/gustavo-mazur) | Idealizou o projeto, montou o time, coordenou as sprints e fez a revisão. Game design, todas as 10 fases e toda a documentação. Escreveu o artigo. |
+| [Caio Macedo](https://github.com/maiocacedo) | Líder de projeto, áudio, integração do código e dono deste repositório |
+| [Igor Carvalho Marchi](https://github.com/IgorcMarchi) | Inimigos e armadilhas |
+| Bruno Alcantara | Inventário e itens |
+| Ian Batista | Upgrades |
+| Jefferson Korte | Movimentação do personagem |
+| Gabriel Dupim | Sprites e arte |
+| Agnaldo da Costa | Orientador; coautor do artigo |
 
-- Reprodução, distribuição ou comercialização sem autorização expressa dos autores
-- Modificação, adaptação ou criação de obras derivadas sem consentimento
-- Remoção ou alteração dos créditos e avisos de propriedade intelectual
-- Uso do conceito pedagógico, mecânicas ou narrativa em outros produtos sem licença
+**Uso de IA:** a página do jogo no itch.io declara que partes do código foram escritas com ajuda de IA.
 
-### Publicação Científica
+### Assets de terceiros
 
-Este projeto é objeto de **artigo científico em elaboração** por **Gustavo Mazur**, que descreve sua metodologia de desenvolvimento, fundamentos pedagógicos e resultados de aplicação em contexto educacional. A citação correta do projeto deve seguir o formato:
+Detalhes em [`CavaleirosDoCircuitos/Assets/LICENSE & CREDITS.txt`](<CavaleirosDoCircuitos/Assets/LICENSE & CREDITS.txt>). O pacote base, repaginado por Brackeys, é CC0, com sprites de analogStudios_ e RottingPixels, sons e música de Brackeys e a fonte Pixel Operator. Nem todos os assets do repositório constam nesse arquivo: o pacote "Fantasy Minimal Pixel Art GUI" (eta) tem um arquivo de licença vazio, então sua licença não está documentada aqui.
 
-```
-MAZUR, Gustavo; et al. Cavaleiro dos Circuitos: um jogo educativo
-para o ensino de portas lógicas digitais. [Artigo em elaboração]. 2025.
-```
+## Publicação
 
-Para solicitações de licenciamento, parcerias ou uso em pesquisas, entre em contato com **Gustavo Mazur** (responsável pelo processo de registro e publicação científica).
+- Jogo: [itch.io](https://gusta-mazur.itch.io/cavaleiro-dos-circuitos) (HTML5, Windows e Android).
+- Artigo: Latin.Science 2026, 23º Latinoware.
 
----
+## Licença
 
-## 📄 Licença
-
-© 2026 **Gustavo Mazur e colaboradores**. Todos os direitos reservados.
-
-O processo de registro junto ao **INPI** (Patente Pendente) e a publicação científica estão sendo conduzidos por **Gustavo Mazur**. O código-fonte está disponível para consulta e fins educacionais, mas **não pode ser reutilizado, redistribuído ou adaptado comercialmente** sem autorização prévia e expressa do responsável legal.
-
----
-
-<div align="center">
-
-
-*"Que a lógica esteja com você!"*
-
-© 2026 Gustavo Mazur — Todos os direitos reservados.
-
-</div>
+O repositório não tem arquivo `LICENSE`. Enquanto não houver licença, o código não está liberado para reuso por terceiros; a decisão cabe a todos os autores. Os assets seguem as licenças listadas acima.
